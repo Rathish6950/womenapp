@@ -1,18 +1,35 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/branding/women_scope_logo.dart';
+import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../settings/presentation/settings_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: const WomenScopeLogo(markSize: 36),
+        actions: [
+          IconButton(
+            tooltip: localizations.settings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SettingsPage(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -84,6 +101,7 @@ class _WelcomePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -113,10 +131,10 @@ class _WelcomePanel extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Semantics(
-            label: 'Rights, resources, and support',
+            label: localizations.homeEyebrow,
             child: ExcludeSemantics(
               child: Text(
-                'RIGHTS, RESOURCES, AND SUPPORT',
+                localizations.homeEyebrow,
                 style: textTheme.labelLarge?.copyWith(
                   color: colorScheme.primary,
                   letterSpacing: 1.1,
@@ -128,7 +146,7 @@ class _WelcomePanel extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              'A clearer view of your rights.',
+              localizations.homeTitle,
               style: textTheme.headlineMedium?.copyWith(
                 color: colorScheme.onPrimaryContainer,
               ),
@@ -136,8 +154,7 @@ class _WelcomePanel extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'A thoughtful place to understand your rights and explore '
-            'your next steps.',
+            localizations.homeDescription,
             style: textTheme.bodyLarge?.copyWith(
               color: colorScheme.onPrimaryContainer,
             ),
@@ -153,6 +170,7 @@ class _CareCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -185,14 +203,13 @@ class _CareCard extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        'Your next step, at your pace',
+                        localizations.homeCardTitle,
                         style: textTheme.titleMedium,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'Clear, helpful information and resources will live '
-                      'here.',
+                      localizations.homeCardDescription,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

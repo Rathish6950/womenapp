@@ -40,11 +40,15 @@ feature that needs them.
 lib/
   app/                  App composition and entry point
   core/branding/        Reusable WomenScope logo and mark
+  core/localization/    English and Tamil copy, language controller, selector
+  core/preferences/     Local language and onboarding-completion storage
   core/theme/           Shared design tokens, breakpoints, and Material theme
   features/home/
-    presentation/       Responsive home screen
+    presentation/       Responsive, localized home screen
   features/onboarding/
-    presentation/       Introduction and continue action
+    presentation/       Four-step introduction and language selection
+  features/settings/
+    presentation/       Settings and language change
   features/splash/
     presentation/       Branded startup and onboarding handoff
 assets/branding/        SVG master logo and mark
@@ -77,11 +81,15 @@ minimum control targets support assistive technology and easier interaction.
 ## Startup and onboarding
 
 Android displays the branded native launch icon while Flutter starts. The Flutter
-splash then presents the WomenScope logo and tagline, holds for 500 ms after its
-first frame, and fades into onboarding. There is no network or initialization
-work on the startup path; the timer is cancelled if the splash is disposed, and
-reduced-motion settings disable the transition. The onboarding “Get started”
-action continues to the home screen.
+splash then presents the WomenScope logo and localized tagline, holds for 500 ms
+after its first frame, and fades into the next screen. Saved language and
+onboarding status are restored from local preferences in parallel with the
+splash; startup makes no network requests. First-time users see four short
+onboarding steps about rights, learning, support, and privacy. Completing or
+skipping onboarding is saved so later launches go directly to home. The timer is
+cancelled if the splash is disposed, and reduced-motion settings disable the
+transition. English and Tamil are available during onboarding and later from
+Settings.
 
 ## Release signing
 
