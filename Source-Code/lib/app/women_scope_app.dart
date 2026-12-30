@@ -6,15 +6,20 @@ import '../core/localization/app_localizations.dart';
 import '../core/localization/language_controller.dart';
 import '../core/preferences/app_preferences_store.dart';
 import '../core/theme/app_theme.dart';
+import '../features/authentication/application/auth_controller.dart';
+import '../features/authentication/data/firebase_auth_repository.dart';
+import '../features/authentication/domain/auth_repository.dart';
 import '../features/splash/presentation/splash_screen.dart';
 
 class WomenScopeApp extends StatefulWidget {
   const WomenScopeApp({
     super.key,
     this.preferencesStore,
+    this.authRepository,
   });
 
   final AppPreferencesStore? preferencesStore;
+  final AuthRepository? authRepository;
 
   @override
   State<WomenScopeApp> createState() => _WomenScopeAppState();
@@ -23,6 +28,7 @@ class WomenScopeApp extends StatefulWidget {
 class _WomenScopeAppState extends State<WomenScopeApp> {
   late final AppPreferencesStore _preferencesStore;
   late final LanguageController _languageController;
+  late final AuthController _authController;
 
   @override
   void initState() {
@@ -32,12 +38,17 @@ class _WomenScopeAppState extends State<WomenScopeApp> {
     _languageController = LanguageController(
       store: _preferencesStore,
     );
+    _authController = AuthController(
+      repository: widget.authRepository ?? FirebaseAuthRepository(),
+    );
     unawaited(_languageController.restore());
+    unawaited(_authController.initialize());
   }
 
   @override
   void dispose() {
     _languageController.dispose();
+    _authController.dispose();
     super.dispose();
   }
 
@@ -56,9 +67,12 @@ class _WomenScopeAppState extends State<WomenScopeApp> {
           darkTheme: AppTheme.dark,
           themeMode: ThemeMode.system,
           builder: (_, child) {
-            return LanguageControllerScope(
-              controller: _languageController,
-              child: child ?? const SizedBox.shrink(),
+            return AuthControllerScope(
+              controller: _authController,
+              child: LanguageControllerScope(
+                controller: _languageController,
+                child: child ?? const SizedBox.shrink(),
+              ),
             );
           },
           home: SplashScreen(

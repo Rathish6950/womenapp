@@ -5,6 +5,9 @@ import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_breakpoints.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../authentication/application/auth_controller.dart';
+import '../../authentication/domain/auth_repository.dart';
+import '../../authentication/presentation/auth_page.dart';
 import '../../settings/presentation/settings_page.dart';
 
 class HomePage extends StatelessWidget {
@@ -48,19 +51,20 @@ class HomePage extends StatelessWidget {
                 : AppSpacing.xl;
 
             final content = isExpanded
-                ? Row(
+                ? Column(
                     key: const ValueKey('home-layout-expanded'),
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Expanded(
-                        flex: 7,
-                        child: _WelcomePanel(),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Expanded(flex: 7, child: _WelcomePanel()),
+                          const SizedBox(width: AppSpacing.lg),
+                          const Expanded(flex: 5, child: _CareCard()),
+                        ],
                       ),
-                      const SizedBox(width: AppSpacing.lg),
-                      const Expanded(
-                        flex: 5,
-                        child: _CareCard(),
-                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      const _AccountPanel(),
                     ],
                   )
                 : const Column(
@@ -70,6 +74,8 @@ class HomePage extends StatelessWidget {
                       _WelcomePanel(),
                       SizedBox(height: AppSpacing.md),
                       _CareCard(),
+                      SizedBox(height: AppSpacing.md),
+                      _AccountPanel(),
                     ],
                   );
 
@@ -219,6 +225,90 @@ class _CareCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AccountPanel extends StatefulWidget {
+  const _AccountPanel();
+
+  @override
+  State<_AccountPanel> createState() => _AccountPanelState();
+}
+
+class _AccountPanelState extends State<_AccountPanel> {
+  bool _isSigningOut = false;
+
+  Future<void> _signOut() async {
+    if (_isSigningOut) return;
+    setState(() => _isSigningOut = true);
+    try {
+      await AuthControllerScope.of(context).signOut();
+    } on AuthServiceException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).authGenericError),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSigningOut = false);
+    }
+  }
+
+  void _openAuthentication() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const AuthPage()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = AuthControllerScope.of(context);
+    final localizations = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final user = auth.user;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              user == null ? localizations.authGuestTitle : user.email,
+              style: textTheme.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              user == null
+                  ? localizations.authGuestNotice
+                  : localizations.authAccountNotice,
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            if (user == null)
+              OutlinedButton.icon(
+                onPressed: _openAuthentication,
+                icon: const Icon(Icons.person_outline_rounded),
+                label: Text(localizations.authCreateProfile),
+              )
+            else
+              OutlinedButton.icon(
+                onPressed: _isSigningOut ? null : _signOut,
+                icon: const Icon(Icons.logout_rounded),
+                label: Text(
+                  _isSigningOut
+                      ? localizations.authWorking
+                      : localizations.authSignOut,
+                ),
+              ),
+          ],
         ),
       ),
     );

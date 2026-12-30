@@ -85,6 +85,40 @@ class AppLocalizations {
   String get homeDescription => _copy.homeDescription;
   String get homeCardTitle => _copy.homeCardTitle;
   String get homeCardDescription => _copy.homeCardDescription;
+  String get authSignInTitle => _copy.authSignInTitle;
+  String get authSignUpTitle => _copy.authSignUpTitle;
+  String get authRecoveryTitle => _copy.authRecoveryTitle;
+  String get authEmail => _copy.authEmail;
+  String get authPassword => _copy.authPassword;
+  String get authConfirmPassword => _copy.authConfirmPassword;
+  String get authSignIn => _copy.authSignIn;
+  String get authCreateAccount => _copy.authCreateAccount;
+  String get authSendReset => _copy.authSendReset;
+  String get authForgotPassword => _copy.authForgotPassword;
+  String get authNeedAccount => _copy.authNeedAccount;
+  String get authHaveAccount => _copy.authHaveAccount;
+  String get authBackToSignIn => _copy.authBackToSignIn;
+  String get authGuestNotice => _copy.authGuestNotice;
+  String get authUnavailableTitle => _copy.authUnavailableTitle;
+  String get authUnavailableDescription => _copy.authUnavailableDescription;
+  String get authResetSent => _copy.authResetSent;
+  String get authInvalidEmail => _copy.authInvalidEmail;
+  String get authPasswordRequired => _copy.authPasswordRequired;
+  String get authPasswordRules => _copy.authPasswordRules;
+  String get authPasswordMismatch => _copy.authPasswordMismatch;
+  String get authInvalidCredentials => _copy.authInvalidCredentials;
+  String get authTooManyRequests => _copy.authTooManyRequests;
+  String get authNetworkError => _copy.authNetworkError;
+  String get authWeakPassword => _copy.authWeakPassword;
+  String get authGenericError => _copy.authGenericError;
+  String get authGuestTitle => _copy.authGuestTitle;
+  String get authContinueGuest => _copy.authContinueGuest;
+  String get authAccountNotice => _copy.authAccountNotice;
+  String get authCreateProfile => _copy.authCreateProfile;
+  String get authSignOut => _copy.authSignOut;
+  String get authWorking => _copy.authWorking;
+  String get authPasswordVisible => _copy.authPasswordVisible;
+  String get authPasswordHidden => _copy.authPasswordHidden;
   List<OnboardingCopy> get onboardingPages => _copy.onboardingPages;
 
   String onboardingStep(int current, int total) {
@@ -114,6 +148,40 @@ class _LocalizedCopy {
     required this.homeDescription,
     required this.homeCardTitle,
     required this.homeCardDescription,
+    required this.authSignInTitle,
+    required this.authSignUpTitle,
+    required this.authRecoveryTitle,
+    required this.authEmail,
+    required this.authPassword,
+    required this.authConfirmPassword,
+    required this.authSignIn,
+    required this.authCreateAccount,
+    required this.authSendReset,
+    required this.authForgotPassword,
+    required this.authNeedAccount,
+    required this.authHaveAccount,
+    required this.authBackToSignIn,
+    required this.authGuestNotice,
+    required this.authUnavailableTitle,
+    required this.authUnavailableDescription,
+    required this.authResetSent,
+    required this.authInvalidEmail,
+    required this.authPasswordRequired,
+    required this.authPasswordRules,
+    required this.authPasswordMismatch,
+    required this.authInvalidCredentials,
+    required this.authTooManyRequests,
+    required this.authNetworkError,
+    required this.authWeakPassword,
+    required this.authGenericError,
+    required this.authGuestTitle,
+    required this.authContinueGuest,
+    required this.authAccountNotice,
+    required this.authCreateProfile,
+    required this.authSignOut,
+    required this.authWorking,
+    required this.authPasswordVisible,
+    required this.authPasswordHidden,
     required this.onboardingPages,
   });
 
@@ -135,6 +203,40 @@ class _LocalizedCopy {
   final String homeDescription;
   final String homeCardTitle;
   final String homeCardDescription;
+  final String authSignInTitle;
+  final String authSignUpTitle;
+  final String authRecoveryTitle;
+  final String authEmail;
+  final String authPassword;
+  final String authConfirmPassword;
+  final String authSignIn;
+  final String authCreateAccount;
+  final String authSendReset;
+  final String authForgotPassword;
+  final String authNeedAccount;
+  final String authHaveAccount;
+  final String authBackToSignIn;
+  final String authGuestNotice;
+  final String authUnavailableTitle;
+  final String authUnavailableDescription;
+  final String authResetSent;
+  final String authInvalidEmail;
+  final String authPasswordRequired;
+  final String authPasswordRules;
+  final String authPasswordMismatch;
+  final String authInvalidCredentials;
+  final String authTooManyRequests;
+  final String authNetworkError;
+  final String authWeakPassword;
+  final String authGenericError;
+  final String authGuestTitle;
+  final String authContinueGuest;
+  final String authAccountNotice;
+  final String authCreateProfile;
+  final String authSignOut;
+  final String authWorking;
+  final String authPasswordVisible;
+  final String authPasswordHidden;
   final List<OnboardingCopy> onboardingPages;
 }
 
@@ -164,6 +266,48 @@ const _englishCopy = _LocalizedCopy(
   homeCardTitle: 'Your next step, at your pace',
   homeCardDescription:
       'Clear, helpful information and resources will live here.',
+  authSignInTitle: 'Welcome back',
+  authSignUpTitle: 'Create your account',
+  authRecoveryTitle: 'Reset your password',
+  authEmail: 'Email address',
+  authPassword: 'Password',
+  authConfirmPassword: 'Confirm password',
+  authSignIn: 'Sign in',
+  authCreateAccount: 'Create account',
+  authSendReset: 'Send reset link',
+  authForgotPassword: 'Forgot password?',
+  authNeedAccount: 'New to WomenScope? Create an account',
+  authHaveAccount: 'Already have an account? Sign in',
+  authBackToSignIn: 'Back to sign in',
+  authGuestNotice:
+      'You can continue as a guest. Public legal information does not '
+      'require an account or personal details.',
+  authUnavailableTitle: 'Accounts are not set up yet',
+  authUnavailableDescription:
+      'Account services are temporarily unavailable. You can still browse '
+      'public legal information as a guest without sharing personal details.',
+  authResetSent:
+      'If an account matches this email, a password reset link will be sent.',
+  authInvalidEmail: 'Enter a valid email address.',
+  authPasswordRequired: 'Enter your password.',
+  authPasswordRules:
+      'Use at least 8 characters with an uppercase letter, a lowercase '
+      'letter, and a number.',
+  authPasswordMismatch: 'The passwords do not match.',
+  authInvalidCredentials: 'Email or password is incorrect.',
+  authTooManyRequests: 'Too many attempts. Please wait and try again.',
+  authNetworkError: 'Check your connection and try again.',
+  authWeakPassword: 'Choose a stronger password.',
+  authGenericError: 'We could not complete that request. Please try again.',
+  authGuestTitle: 'Browsing as a guest',
+  authContinueGuest: 'Continue as a guest',
+  authAccountNotice:
+      'Your account is signed in. Public information remains available.',
+  authCreateProfile: 'Sign in or create an account',
+  authSignOut: 'Sign out',
+  authWorking: 'Please wait…',
+  authPasswordVisible: 'Hide password',
+  authPasswordHidden: 'Show password',
   onboardingPages: [
     OnboardingCopy(
       icon: Icons.gavel_rounded,
@@ -222,6 +366,51 @@ const _tamilCopy = _LocalizedCopy(
   homeCardTitle: 'உங்கள் வேகத்தில் அடுத்த படி',
   homeCardDescription:
       'தெளிவான தகவல்களும் பயனுள்ள வளங்களும் இங்கே கிடைக்கும்.',
+  authSignInTitle: 'மீண்டும் வரவேற்கிறோம்',
+  authSignUpTitle: 'கணக்கை உருவாக்குங்கள்',
+  authRecoveryTitle: 'கடவுச்சொல்லை மீட்டமைக்கவும்',
+  authEmail: 'மின்னஞ்சல் முகவரி',
+  authPassword: 'கடவுச்சொல்',
+  authConfirmPassword: 'கடவுச்சொல்லை உறுதிப்படுத்தவும்',
+  authSignIn: 'உள்நுழையுங்கள்',
+  authCreateAccount: 'கணக்கை உருவாக்குங்கள்',
+  authSendReset: 'மீட்டமைப்பு இணைப்பை அனுப்பவும்',
+  authForgotPassword: 'கடவுச்சொல்லை மறந்துவிட்டீர்களா?',
+  authNeedAccount: 'WomenScope-க்கு புதியவரா? கணக்கை உருவாக்குங்கள்',
+  authHaveAccount: 'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்',
+  authBackToSignIn: 'உள்நுழைவுக்குத் திரும்பவும்',
+  authGuestNotice:
+      'விருந்தினராகத் தொடரலாம். பொது சட்டத் தகவல்களைப் பார்க்க கணக்கோ '
+      'தனிப்பட்ட விவரங்களோ தேவையில்லை.',
+  authUnavailableTitle: 'கணக்கு சேவை இன்னும் அமைக்கப்படவில்லை',
+  authUnavailableDescription:
+      'கணக்கு சேவை தற்காலிகமாக கிடைக்கவில்லை. தனிப்பட்ட விவரங்களைப் '
+      'பகிராமல் விருந்தினராகப் பொது சட்டத் தகவல்களைப் பார்க்கலாம்.',
+  authResetSent:
+      'இந்த மின்னஞ்சலுடன் கணக்கு இருந்தால், கடவுச்சொல் மீட்டமைப்பு '
+      'இணைப்பு அனுப்பப்படும்.',
+  authInvalidEmail: 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.',
+  authPasswordRequired: 'கடவுச்சொல்லை உள்ளிடவும்.',
+  authPasswordRules:
+      'குறைந்தது 8 எழுத்துகள், ஒரு பெரிய எழுத்து, ஒரு சிறிய எழுத்து, '
+      'ஒரு எண் ஆகியவற்றைப் பயன்படுத்தவும்.',
+  authPasswordMismatch: 'கடவுச்சொற்கள் பொருந்தவில்லை.',
+  authInvalidCredentials: 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.',
+  authTooManyRequests:
+      'பல முயற்சிகள். சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.',
+  authNetworkError: 'இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
+  authWeakPassword: 'வலுவான கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.',
+  authGenericError: 'கோரிக்கையை முடிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+  authGuestTitle: 'விருந்தினராகப் பார்க்கிறீர்கள்',
+  authContinueGuest: 'விருந்தினராகத் தொடரவும்',
+  authAccountNotice:
+      'உங்கள் கணக்கில் உள்நுழைந்துள்ளீர்கள். '
+      'பொது தகவல்களைத் தொடர்ந்து பார்க்கலாம்.',
+  authCreateProfile: 'உள்நுழையுங்கள் அல்லது கணக்கை உருவாக்குங்கள்',
+  authSignOut: 'வெளியேறுங்கள்',
+  authWorking: 'தயவுசெய்து காத்திருக்கவும்…',
+  authPasswordVisible: 'கடவுச்சொல்லை மறைக்கவும்',
+  authPasswordHidden: 'கடவுச்சொல்லைக் காட்டவும்',
   onboardingPages: [
     OnboardingCopy(
       icon: Icons.gavel_rounded,
