@@ -6,14 +6,51 @@ import 'package:womenscope/core/theme/app_theme.dart';
 import 'package:womenscope/features/home/presentation/home_page.dart';
 
 void main() {
+  testWidgets('shows the branded splash screen on launch', (tester) async {
+    await tester.pumpWidget(const WomenScopeApp());
+
+    expect(find.byKey(const ValueKey('splash-screen')), findsOneWidget);
+    expect(find.byType(WomenScopeLogo), findsOneWidget);
+    expect(
+      find.text('Know Your Rights.\nUnderstand Your Power'),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('moves from splash to onboarding promptly', (tester) async {
+    await tester.pumpWidget(const WomenScopeApp());
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('onboarding-screen')), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
+    expect(find.byKey(const ValueKey('splash-screen')), findsNothing);
+  });
+
+  testWidgets('onboarding continues into the home screen', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        home: const OnboardingPage(),
+      ),
+    );
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('A clearer view of your rights.'), findsOneWidget);
+  });
+
   testWidgets('shows the compact WomenScope home screen', (tester) async {
     _setViewport(tester, const Size(390, 844));
-    await tester.pumpWidget(const WomenScopeApp());
+    await _pumpHome(tester);
 
     expect(find.byType(WomenScopeLogo), findsOneWidget);
     expect(find.byKey(const ValueKey('home-layout-compact')), findsOneWidget);
-    expect(find.text('A clearer view of your wellbeing.'), findsOneWidget);
-    expect(find.text('A space made for you'), findsOneWidget);
+    expect(find.text('A clearer view of your rights.'), findsOneWidget);
+    expect(find.text('Your next step, at your pace'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -22,13 +59,13 @@ void main() {
       'adapts to ${viewport.width} by ${viewport.height}',
       (tester) async {
         _setViewport(tester, viewport);
-        await tester.pumpWidget(const WomenScopeApp());
+        await _pumpHome(tester);
 
         expect(
           find.byKey(const ValueKey('home-layout-expanded')),
           findsOneWidget,
         );
-        expect(find.text('A clearer view of your wellbeing.'), findsOneWidget);
+        expect(find.text('A clearer view of your rights.'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
@@ -40,7 +77,7 @@ void main() {
     await _pumpHomeWithTextScale(tester, viewport);
 
     expect(find.byKey(const ValueKey('home-layout-compact')), findsOneWidget);
-    expect(find.text('A clearer view of your wellbeing.'), findsOneWidget);
+    expect(find.text('A clearer view of your rights.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -60,6 +97,16 @@ void _setViewport(WidgetTester tester, Size size) {
     ..physicalSize = size;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+Future<void> _pumpHome(WidgetTester tester) {
+  return tester.pumpWidget(
+    MaterialApp(
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      home: const HomePage(),
+    ),
+  );
 }
 
 Future<void> _pumpHomeWithTextScale(

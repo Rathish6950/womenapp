@@ -1,7 +1,8 @@
 # WomenScope
 
-WomenScope is a Flutter application for Android, organized so feature code can grow
-without coupling the app shell to its presentation details.
+WomenScope is a Flutter application for Android that helps women explore rights,
+options, and resources with confidence. Feature code is organized to grow without
+coupling the app shell to presentation details.
 
 ## Requirements
 
@@ -42,6 +43,10 @@ lib/
   core/theme/           Shared design tokens, breakpoints, and Material theme
   features/home/
     presentation/       Responsive home screen
+  features/onboarding/
+    presentation/       Introduction and continue action
+  features/splash/
+    presentation/       Branded startup and onboarding handoff
 assets/branding/        SVG master logo and mark
 test/                   Widget tests
 android/                Native Android host and Gradle configuration
@@ -68,6 +73,15 @@ screens, and switches to two columns at 720 logical pixels. Text scaling above
 1.3 returns it to a readable single column with a constrained line length.
 Semantic headings, labelled branding, decorative-icon exclusions, and 48-pixel
 minimum control targets support assistive technology and easier interaction.
+
+## Startup and onboarding
+
+Android displays the branded native launch icon while Flutter starts. The Flutter
+splash then presents the WomenScope logo and tagline, holds for 500 ms after its
+first frame, and fades into onboarding. There is no network or initialization
+work on the startup path; the timer is cancelled if the splash is disposed, and
+reduced-motion settings disable the transition. The onboarding “Get started”
+action continues to the home screen.
 
 ## Release signing
 

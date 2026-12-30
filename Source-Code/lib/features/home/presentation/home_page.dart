@@ -113,10 +113,10 @@ class _WelcomePanel extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Semantics(
-            label: 'Wellbeing, in focus',
+            label: 'Rights, resources, and support',
             child: ExcludeSemantics(
               child: Text(
-                'WELLBEING, IN FOCUS',
+                'RIGHTS, RESOURCES, AND SUPPORT',
                 style: textTheme.labelLarge?.copyWith(
                   color: colorScheme.primary,
                   letterSpacing: 1.1,
@@ -128,7 +128,7 @@ class _WelcomePanel extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              'A clearer view of your wellbeing.',
+              'A clearer view of your rights.',
               style: textTheme.headlineMedium?.copyWith(
                 color: colorScheme.onPrimaryContainer,
               ),
@@ -136,8 +136,8 @@ class _WelcomePanel extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'A thoughtful space for women’s health and wellbeing, '
-            'designed around you.',
+            'A thoughtful place to understand your rights and explore '
+            'your next steps.',
             style: textTheme.bodyLarge?.copyWith(
               color: colorScheme.onPrimaryContainer,
             ),
@@ -185,14 +185,14 @@ class _CareCard extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        'A space made for you',
+                        'Your next step, at your pace',
                         style: textTheme.titleMedium,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'A calm, supportive place to explore your wellbeing—'
-                      'at your own pace.',
+                      'Clear, helpful information and resources will live '
+                      'here.',
                       style: textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
