@@ -39,9 +39,9 @@ feature that needs them.
 lib/
   app/                  App composition and entry point
   core/branding/        Reusable WomenScope logo and mark
-  core/theme/           Shared design tokens and Material theme
+  core/theme/           Shared design tokens, breakpoints, and Material theme
   features/home/
-    presentation/       Home screen
+    presentation/       Responsive home screen
 assets/branding/        SVG master logo and mark
 test/                   Widget tests
 android/                Native Android host and Gradle configuration
@@ -62,6 +62,12 @@ matching adaptive icon; Flutter screens use the accessible `WomenScopeLogo` and
 tokens. `AppTheme` defines light and dark Material 3 themes, a sans-serif type
 scale, and consistent button, card, icon, input, and dialog styles. The app
 follows the system light/dark preference by default.
+
+The home screen respects system text scaling, keeps content scrollable on short
+screens, and switches to two columns at 720 logical pixels. Text scaling above
+1.3 returns it to a readable single column with a constrained line length.
+Semantic headings, labelled branding, decorative-icon exclusions, and 48-pixel
+minimum control targets support assistive technology and easier interaction.
 
 ## Release signing
 
