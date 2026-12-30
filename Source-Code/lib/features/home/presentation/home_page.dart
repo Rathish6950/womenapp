@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/branding/women_scope_logo.dart';
+import '../../../core/theme/app_radii.dart';
+import '../../../core/theme/app_spacing.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -10,80 +14,107 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'WomenScope',
-          style: TextStyle(fontWeight: FontWeight.w700),
-        ),
+        title: const WomenScopeLogo(markSize: 36),
       ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 32, 24, 48),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.xl,
+              AppSpacing.lg,
+              AppSpacing.xxl,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 64,
-                    height: 64,
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
                       color: colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius:
+                          BorderRadius.circular(AppRadii.extraLarge),
                     ),
-                    child: Icon(
-                      Icons.spa_rounded,
-                      size: 34,
-                      color: colorScheme.onPrimaryContainer,
-                      semanticLabel: 'WomenScope wellbeing',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surface.withValues(alpha: 0.8),
+                            borderRadius:
+                                BorderRadius.circular(AppRadii.medium),
+                          ),
+                          child: Icon(
+                            Icons.center_focus_strong_rounded,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Text(
+                          'WELLBEING, IN FOCUS',
+                          style: textTheme.labelLarge?.copyWith(
+                            color: colorScheme.primary,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          'A clearer view of your wellbeing.',
+                          style: textTheme.headlineMedium?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          'A thoughtful space for women’s health and '
+                          'wellbeing, designed around you.',
+                          style: textTheme.bodyLarge?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  Text(
-                    'Your health, in focus.',
-                    style: textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      height: 1.15,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'A thoughtful space for women’s health and wellbeing.',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: AppSpacing.md),
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.favorite_outline_rounded,
-                            color: colorScheme.primary,
-                            semanticLabel: 'Wellbeing',
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: colorScheme.secondaryContainer,
+                              borderRadius:
+                                  BorderRadius.circular(AppRadii.medium),
+                            ),
+                            child: Icon(
+                              Icons.favorite_outline_rounded,
+                              color: colorScheme.onSecondaryContainer,
+                            ),
                           ),
-                          const SizedBox(width: 16),
+                          const SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'A space made for you',
-                                  style: textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                  style: textTheme.titleMedium,
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: AppSpacing.xs),
                                 Text(
-                                  'WomenScope is getting ready. Your personal '
-                                  'health and wellbeing tools will live here.',
+                                  'A calm, supportive place to explore your '
+                                  'wellbeing—at your own pace.',
                                   style: textTheme.bodyMedium?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
-                                    height: 1.5,
                                   ),
                                 ),
                               ],

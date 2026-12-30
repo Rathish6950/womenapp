@@ -17,3 +17,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/branding/womenscope-logo.svg
+    - assets/branding/womenscope-mark.svg

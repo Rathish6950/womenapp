@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launch_background">#FFFBFA</color>
+    <color name="launch_background">#FCFAFE</color>
+    <color name="launcher_background">#EDE5F7</color>
 </resources>

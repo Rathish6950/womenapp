@@ -38,9 +38,11 @@ feature that needs them.
 ```text
 lib/
   app/                  App composition and entry point
+  core/branding/        Reusable WomenScope logo and mark
   core/theme/           Shared design tokens and Material theme
   features/home/
     presentation/       Home screen
+assets/branding/        SVG master logo and mark
 test/                   Widget tests
 android/                Native Android host and Gradle configuration
 .vscode/                Editor settings, launch profiles, and tasks
@@ -48,6 +50,18 @@ android/                Native Android host and Gradle configuration
 
 Keep feature-specific domain and data code inside that feature when it is
 introduced; promote shared code into `core/` only when multiple features need it.
+
+## Brand and design system
+
+The identity pairs a deep purple wordmark (`#624184`) with a lavender
+scope-and-`W` mark (`#A78BCE`) on white (`#FFFFFF`). The Android launcher uses a
+matching adaptive icon; Flutter screens use the accessible `WomenScopeLogo` and
+`WomenScopeMark` widgets. SVG source artwork lives in `assets/branding/`.
+
+`AppColors`, `AppSpacing`, and `AppRadii` provide shared palette and layout
+tokens. `AppTheme` defines light and dark Material 3 themes, a sans-serif type
+scale, and consistent button, card, icon, input, and dialog styles. The app
+follows the system light/dark preference by default.
 
 ## Release signing
 
